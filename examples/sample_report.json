@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-07-01T00:00:00+00:00",
+  "backend": "Possible Apache",
+  "confidence": "Medium",
+  "executive_summary": "Several behaviors were observed that may warrant manual investigation.",
+  "fingerprint": {
+    "hints": ["Server header present: nginx"],
+    "backend": "Possible Apache",
+    "server": "nginx",
+    "technologies": ["nginx"]
+  },
+  "findings": [
+    {
+      "category": "connection",
+      "confidence": 0.5,
+      "evidence": {},
+      "name": "Connection reuse anomaly",
+      "notes": ["Observed connection behavior differs from the baseline."],
+      "score": 2,
+      "severity": "medium",
+      "weight": 14
+    }
+  ],
+  "notes": ["Connection reuse behavior is worth manual review."],
+  "recommendation": "Manual verification recommended.",
+  "risk_score": 73,
+  "server": "nginx",
+  "target": "https://example.com"
+}
