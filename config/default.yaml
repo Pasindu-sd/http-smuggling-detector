@@ -1,0 +1,12 @@
+target_path: /
+timeout_seconds: 8
+verify_tls: false
+output_format: markdown
+probes:
+  - safe-http-heuristics
+  - connection-behavior
+  - timing-variance
+weights:
+  safe-http-heuristics: 18
+  connection-behavior: 14
+  timing-variance: 16

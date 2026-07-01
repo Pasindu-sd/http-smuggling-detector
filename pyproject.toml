@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "http-smuggling-detector"
+version = "0.1.0"
+description = "Assess HTTP request parsing inconsistencies and generate reports."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+  "PyYAML>=6.0.1",
+]
+
+[tool.setuptools]
+py-modules = ["http_smuggling_detector"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "probes*", "output*"]
