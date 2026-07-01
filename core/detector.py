@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import requests
+
 from core.client import HTTPClient
-from core.fingerprint import fingerprint_response
+from core.fingerprint import ServerFingerprint, fingerprint_response
 from core.report import AssessmentReport, finding_from_probe, now_iso
 from core.response_analyzer import analyze_probe_results
 from probes.base_probe import ProbeContext, ProbeResult
@@ -30,7 +32,23 @@ class Detector:
 
     def run(self) -> AssessmentReport:
         assert self.client is not None
-        baseline = self.client.get("/")
+        try:
+            baseline = self.client.get("/")
+        except requests.exceptions.RequestException as exc:
+            return AssessmentReport(
+                target=self.target_url,
+                created_at=now_iso(),
+                server="Unknown",
+                backend="Unknown",
+                risk_score=0,
+                confidence="Low",
+                executive_summary="The target could not be reached, so the assessment did not complete.",
+                recommendation="Verify the target URL, DNS resolution, network access, and TLS settings, then rerun the assessment.",
+                fingerprint=ServerFingerprint(server=None, backend=None),
+                findings=[],
+                notes=[f"Connection error: {exc!s}"],
+                appendix=[],
+            )
         fingerprint = fingerprint_response(baseline)
         context = ProbeContext(client=self.client, baseline=baseline)
 
