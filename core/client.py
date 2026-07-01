@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping
 
+import urllib3
+
 import requests
 
 
@@ -34,6 +36,8 @@ class HTTPClient:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.verify_tls = verify_tls
+        if not verify_tls:
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         self.session = requests.Session()
         self.session.headers.update(
             {
